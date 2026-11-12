@@ -1,0 +1,23 @@
+# 编译产物
+build/main.dll
+build/main.so
+build/core_test
+build/core_test.exe
+build/*.o
+build/*.obj
+build-cmake/
+dist/sqlite/main.dll
+dist/sqlite/main.so
+
+# 测试运行时产物
+tests/logs/
+tests/_work/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp

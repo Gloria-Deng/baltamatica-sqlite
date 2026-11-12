@@ -1,0 +1,8 @@
+{
+  global:
+    bxPluginInit;
+    bxPluginFunctions;
+    bxPluginFini;
+  local:
+    *;
+};

@@ -1,0 +1,12 @@
+SQLite amalgamation, SQLITE_VERSION=3.53.4
+source: https://www.sqlite.org/2026/sqlite-amalgamation-3530400.zip
+zip bytes: 2946650
+zip sha256: 1e71ddf93849c6a6ecf58b827c0692073d2dd7ee40196158068f7b29f422e87d
+
+
+（shell.c 是 SQLite 自带的命令行外壳，本插件不编译它，故未收录以减小包体积；
+  需要时可从同一 zip 取得。构建只使用 sqlite3.c + sqlite3.h。）
+
+sqlite3.c	9515341	b1dd5d74ec7f29055a6684fa06fb3c2f6821c87dd38f9a458dfd2e8a1db28189
+sqlite3.h	690838	919e7f2e8ed1d8f56ac17b412b8971c76aa5d1a879752cc6058f75e7d5910e1d
+sqlite3ext.h	39175	ac9645e5c9ff0cf176efdd6e75cb5e98f46295d38e02db5c4d208826a39ab4be

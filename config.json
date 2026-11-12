@@ -1,0 +1,11 @@
+{
+    "name": "sqlite",
+    "version": "1.0.0",
+    "Bversion": ">=4.1",
+    "author": "陈思远（武汉大学）",
+    "description": "基于 SQLite 的数据库接口插件。提供 sqlite/close/isopen 连接管理、fetch/execute/sqlread/sqlwrite 数据读写、begin/savepoint/release/commit/rollback 事务控制与 databaseImportOptions 导入选项，共 17 个用户接口；另有 openconnections 泄漏自检接口与 own_probe 内部探针，注册表合计 19 条。",
+    "license": "MIT（插件）/ public domain（内置 SQLite amalgamation）",
+    "icon": "",
+    "release_date": "2026.9.24",
+    "depends": []
+}
