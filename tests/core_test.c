@@ -57,10 +57,9 @@ static db_conn *must_open(const char *f, const char *m)
 }
 
 /* 收尾走契约：close → release → free。
-   db_conn_free 的入门条件是 refs==0（refs 由 db_conn_release 递减），
-   直接 close + free 会安静地不释放本体；openconnections 的口径是「还持有
-   已打开句柄的连接数」，在 close 里递减，与本体是否释放无关。
-   这条助手把两件事锁成一次调用。 */
+   db_conn_free 要求 refs==0；直接 close+free 会静默漏释放本体。
+   openconnections 统计「仍持有打开句柄的连接数」，在 close 里递减，与本体释放无关。
+   此助手把两件事锁成一次调用。 */
 static void must_close(db_conn *c)
 {
     if (!c) return;

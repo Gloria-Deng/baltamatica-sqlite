@@ -492,14 +492,12 @@ static bxArray *text_col_to_bx(const db_column *c, const conv_opts *co)
     return a;
 }
 
-/* 用内核日期类型落地一列。两道闸，各挡一类失真：
- *  第一道（db_core 的 db_datetime_canonical）：每一行都必须是形状正确且日历
- *      合法的日期串（内核解析器只认 "YYYY-MM-DD HH:MM:SS" 一种形状，且对越界
- *      字段静默规范化，所以这类串在这里挡掉，不许半套落地）。
- *  第二道（函数内的回读比对）：写完把显示串读回来，与规范化串逐字符相等才算
- *      落地——挡住「形状合法但内核历法读法不同」与「解析格式全进程粘滞造成的
- *      时分秒静默丢失」。两种形状一律用同一个带秒格式，短格式永不设置。
- * 序列值按 UTC 毫秒存放，1970 年之前为负数，因此不许用「为正」当判据。 */
+/* 用内核日期类型落地一列，设两道闸各挡一类失真：
+ *  ① db_datetime_canonical 保证每行形状合法且日历有效（内核只认 "YYYY-MM-DD HH:MM:SS"，
+ *     对越界字段会静默规范化，故在此挡掉，不许半套落地）；
+ *  ② 回读显示串须与规范化串逐字符相等，挡住历法读法不同与解析格式全进程粘滞造成的时分秒丢失。
+ * DATE/DATETIME/TIME 共用同一带秒格式（短格式永不设置）；序列值按 UTC 毫秒存放，
+ * 1970 前为负，不能用「为正」当判据。 */
 static bxArray *datetime_col_to_bx(const db_column *c, int *converted)
 {
     char canon[DB_FMT_MAX];

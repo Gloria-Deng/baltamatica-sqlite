@@ -1,5 +1,4 @@
-%CHK_EXPR 安全地求一个表达式：内核不支持的语法/索引只会让这一条判 FAIL，
-%         不会中断整个测试脚本（否则一条写法不对就看不到后面的用例）。
+%CHK_EXPR 安全求值：内核不支持的语法/索引只让该条判 FAIL，不中断整个测试脚本。
 %   chk_expr('用例名', @() 表达式)            非零/true 即通过
 %   chk_expr('用例名', @() 实际值, 期望值)     isequal 比较
 function varargout = chk_expr(name, f, want)

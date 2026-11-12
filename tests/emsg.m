@@ -1,6 +1,5 @@
-%EMSG 取异常文本。实测：北太天元 4.x 的 catch 变量直接就是消息字符串
-%     （class(e) 为 'char'），而 MATLAB 风格代码常写成 e.message，
-%     因此这里两种形态都吃，测试脚本只依赖本函数。
+%EMSG 取异常文本。北太天元 4.x 的 catch 变量直接是消息字符串（class(e)='char'），
+%     MATLAB 风格常写 e.message，故两种形态都吃，脚本只依赖本函数。
 function s = emsg(e)
 if ischar(e)
     s = e;

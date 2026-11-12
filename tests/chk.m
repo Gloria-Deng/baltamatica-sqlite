@@ -1,6 +1,5 @@
-%CHK 测试断言器。计数与汇总必须同在 chk 这一个函数里：北太天元的 persistent
-%    变量不跨函数共享，若另开一个汇总函数文件声明自己那份 persistent，读到的
-%    永远是空值（曾因此「跑完了但没有总计」，故汇总只走 chk('summary')）。
+%CHK 测试断言器。计数与汇总必须同在 chk 内：北太天元 persistent 变量不跨函数共享，
+%    另开汇总函数读到的永远是空值（曾致「跑完无总计」），故汇总只走 chk('summary')。
 function ok = chk(name, cond, info)
 
 persistent npass nfail tot failures

@@ -528,8 +528,7 @@ chk_err('E04 lasterror 参数个数必须正确', @() lasterror(), 'lasterror');
 
 TN = sqlite(':memory:', 'create');
 execute(TN, 'CREATE TABLE n(i INTEGER)');
-% begin 一律用 feval 调用：万一 M 方言把 begin 当关键字，直接写 begin(TN) 会让整份脚本
-% 在解析期就炸掉而一条用例都跑不到。
+% begin 一律走 feval：若 M 方言把 begin 当关键字，直接写 begin(TN) 会让脚本在解析期炸掉。
 B1 = safe('N00 begin 可达', @() feval('begin', TN));
 chk_expr('N01 begin 返回逻辑真', @() islogical(B1) && B1);
 chk_expr('N02 最外层 begin 之后 TxnDepth 为 1', @() TN.TxnDepth == 1);
