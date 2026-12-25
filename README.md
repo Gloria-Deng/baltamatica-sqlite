@@ -1,10 +1,16 @@
-# SQLite for 北太天元
+<p align="right">
+  <a href="README_zh.md">
+    <img src="https://img.shields.io/badge/Language-%E4%B8%AD%E6%96%87-blue?style=for-the-badge" alt="Switch to Chinese">
+  </a>
+</p>
 
-我写这个插件，是为了让北太天元里的仿真结果可以直接存进 SQLite，再用 SQL 筛选、汇总，或者读回一张 `table` 继续画图。底层用 C11 实现数据库读写，上层通过 BEX 接入北太天元。脚本里用 `fetch` 查数据、用 `sqlwrite` 写整表，也可以用事务把多步写入放在一起。
+# SQLite for Baltamatica
 
-## 一个小例子
+This plugin enables saving Baltamatica simulation outputs directly into SQLite, filtering and aggregating them with SQL, and loading results back as a `table` for downstream plotting. The database engine wrapper is written in C11 and integrated into Baltamatica through the BEX interface. Scripts can query with `fetch`, write entire tables with `sqlwrite`, and group multi-step writes inside transactions.
 
-下面把三组计算结果存到内存数据库，然后取出误差最小的一组：
+## Quick Example
+
+Store three simulation runs in an in-memory database and query the run with the smallest error:
 
 ```matlab
 load_plugin('sqlite');
@@ -19,23 +25,23 @@ disp(best);
 close(db);
 ```
 
-要把结果保留到下次使用，把连接改为 `sqlite('science.db', 'create')`。查整张表用 `sqlread`，查表和列用 `sqltables`、`sqlcolumns`。需要批量写入时，可以用 `begin`、`commit` 和 `rollback`。
+To persist results across sessions, open the connection with `sqlite('science.db', 'create')`. Use `sqlread` to read a full table, `sqltables` and `sqlcolumns` to inspect schema metadata, and `begin`, `commit`, and `rollback` for batched transactional writes.
 
-## 构建与安装
+## Build & Installation
 
-准备北太天元 4.1 或更新版本的 SDK（含 `include/bex/bex.h` 和 BEX 库）以及 C 编译器。在 Bash 下执行：
+Requires Baltamatica 4.1 or newer SDK (including `include/bex/bex.h` and the BEX library) plus a C compiler. Run in Bash:
 
 ```sh
 BALTAM_ROOT="/path/to/baltamatica" sh build/build.sh
 ```
 
-脚本把 `main.dll`（Windows）或 `main.so`（Linux）与插件配置放入 `dist/sqlite/`。将整个 `sqlite` 目录复制到北太天元的 `plugins/` 下，然后执行 `load_plugin('sqlite')`。也可以使用 [`CMakeLists.txt`](CMakeLists.txt) 编译，安装时将动态库和仓库根目录的 `config.json` 放进同一个 `sqlite` 目录。
+The script places `main.dll` (Windows) or `main.so` (Linux) alongside the plugin manifest into `dist/sqlite/`. Copy the entire `sqlite` folder into Baltamatica's `plugins/` directory, then call `load_plugin('sqlite')`. You can also build with [`CMakeLists.txt`](CMakeLists.txt); during installation, place the shared library and the repository root `config.json` together inside the same `sqlite` directory.
 
-## 可以直接看的例子
+## Runnable Examples
 
-- [热传导](examples/heat_db_case.m)演示如何写入模拟结果、按条件取数并画图。
-- [参数扫描](examples/sweep_archive_case.m)演示如何保存求解结果并用 SQL 汇总。
-- [武汉气象数据](examples/realdata_case.m)将 NOAA 的 2019 年逐日观测写入库，再按月份聚合，并与内存中的计算对照。[数据来源](data/SOURCE.md)
-- [十万行读写对比](examples/perf_compare_case.m)在相同输入上比较 SQLite 和 CSV。
+- [Heat conduction](examples/heat_db_case.m): writes simulation outputs, queries slices by condition, and plots results.
+- [Parameter sweep](examples/sweep_archive_case.m): archives solver runs and aggregates metrics with SQL.
+- [Wuhan weather data](examples/realdata_case.m): ingests 2019 daily NOAA observations into SQLite, aggregates by month, and cross-checks against in-memory computation. [Data source](data/SOURCE.md)
+- [100k-row read/write benchmark](examples/perf_compare_case.m): compares SQLite and CSV on identical input data.
 
-数据库逻辑在 [`src/db_core.c`](src/db_core.c)，BEX 接口在 [`src/sqlite_plugin.c`](src/sqlite_plugin.c)。[`tests/`](tests/) 有 C 引擎测试和北太天元脚本测试。[MIT 许可](LICENSE) · [内置 SQLite 来源](third_party/sqlite/VENDOR_MANIFEST.txt)
+Database core logic lives in [`src/db_core.c`](src/db_core.c), and the BEX binding lives in [`src/sqlite_plugin.c`](src/sqlite_plugin.c). [`tests/`](tests/) contains both C engine tests and Baltamatica script tests. [MIT License](LICENSE) · [Vendored SQLite source](third_party/sqlite/VENDOR_MANIFEST.txt)
